@@ -3,107 +3,470 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exam Card Preview | Demo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Garissa University · Exam Card Verification</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    body { background: radial-gradient(circle at 10% 10%, rgba(16,120,78,.06), transparent 30%), #f3f5f4; }
-    .card-content { position:relative; z-index:2; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card – white, subtle shadow, rounded */
+    .verify-card {
+      max-width: 880px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 40, 0.35), 0 6px 18px rgba(0,0,0,0.05);
+      padding: 2rem 2.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s;
+    }
+
+    /* header with university name */
+    .uni-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #1e3a6f;
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .uni-name {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .uni-icon {
+      background: #1e3a6f;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .uni-name h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1e3a6f;
+      line-height: 1.2;
+    }
+
+    .uni-name span {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #4a5f7a;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-verified {
+      background: #e6f7e6;
+      color: #1e6b2e;
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #b8e0b8;
+    }
+
+    .badge-verified i {
+      font-size: 0.9rem;
+    }
+
+    /* verification message – italic, subtle */
+    .verify-hint {
+      background: #f1f7fe;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      color: #1e4f8a;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      border: 1px solid #cde0f5;
+      font-style: italic;
+      font-weight: 450;
+    }
+
+    .verify-hint i {
+      color: #1e6b9c;
+      font-size: 1.2rem;
+    }
+
+    /* main content grid: photo left, details right */
+    .card-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* photo section */
+    .photo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-frame {
+      width: 170px;
+      height: 200px;
+      background: #eef2f7;
+      border-radius: 16px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px #cfdcec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23b0c4de"><circle cx="50" cy="40" r="20" fill="%238ba9c9"/><circle cx="50" cy="100" r="35" fill="%238ba9c9"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* if we want a more photo-like placeholder */
+    .photo-frame i {
+      font-size: 4rem;
+      color: #8ba9c9;
+      opacity: 0.8;
+    }
+
+    .photo-caption {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      color: #52708b;
+      background: #e6edf6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    /* details list */
+    .details-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-row {
+      display: flex;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #edf2f9;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      width: 140px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #57708c;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #102a41;
+      word-break: break-word;
+    }
+
+    .detail-value strong {
+      font-weight: 700;
+    }
+
+    /* units section – pill badges */
+    .units-section {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .units-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #2b4b74;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .units-title i {
+      font-size: 1rem;
+      color: #3b6a9e;
+    }
+
+    .unit-badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .unit-badge {
+      background: #eef3fc;
+      color: #1f3e62;
+      border-radius: 40px;
+      padding: 0.45rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      border: 1px solid #c9d9ef;
+      transition: all 0.1s;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    /* clearance note */
+    .clearance-note {
+      background: #f8faff;
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-left: 6px solid #2a7f3e;
+      border: 1px solid #d0e2d6;
+      border-left-width: 6px;
+      font-size: 0.9rem;
+      color: #1a4f2a;
+      font-weight: 450;
+    }
+
+    .clearance-note i {
+      font-size: 1.6rem;
+      color: #2a7f3e;
+    }
+
+    /* issued footer / serial area */
+    .issued-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #b8cde0;
+      font-size: 0.85rem;
+      color: #49678a;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .issued-footer i {
+      margin-right: 0.3rem;
+      color: #1e4b7a;
+    }
+
+    .serial-highlight {
+      background: #e1e9f3;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1a3a5c;
+      font-family: 'SF Mono', 'Courier New', monospace;
+      letter-spacing: 0.3px;
+      font-size: 0.9rem;
+    }
+
+    /* make it responsive */
+    @media (max-width: 700px) {
+      .verify-card {
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+      }
+      .card-body {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .photo-section {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.2rem;
+        align-items: center;
+      }
+      .photo-frame {
+        width: 120px;
+        height: 140px;
+      }
+      .uni-name h1 {
+        font-size: 1.5rem;
+      }
+      .detail-label {
+        width: 110px;
+        font-size: 0.78rem;
+      }
+      .detail-value {
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .uni-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .photo-section {
+        flex-direction: column;
+      }
+      .detail-row {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .detail-label {
+        width: 100%;
+      }
+      .clearance-note {
+        flex-direction: column;
+        text-align: center;
+      }
+      .issued-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen px-2 py-2 sm:py-4 ">
-  <main class="mx-auto max-w-md">
-    <header class="mb-5 flex items-center justify-center gap-3">
-      <img src="https://students.gau.ac.ke/assets/img/logo.jpg" class="grid h-12 w-12 place-items-center rounded-full border-2 border-emerald-800 bg-emerald-50 text-xl font-bold text-emerald-900">
+<body>
+  <div class="verify-card">
+    <!-- Header -->
+    <div class="uni-header">
+      <div class="uni-name">
+        <div class="uni-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1>GARISSA UNIVERSITY</h1>
+          <span>Office of the Academic Registrar</span>
+        </div>
+      </div>
+      <div class="badge-verified">
+        <i class="fas fa-check-circle"></i> verified
+      </div>
+    </div>
+
+    <!-- verification hint -->
+    <div class="verify-hint">
+      <i class="fas fa-id-card"></i>
+      Compare this photo with the student in front of you.
+    </div>
+
+    <!-- main body: photo + details -->
+    <div class="card-body">
+      <!-- left photo placeholder -->
+      <div class="photo-section">
+        <div class="photo-frame">
+          <!-- student silhouette icon -->
+          <i class="fas fa-user-circle" style="font-size: 5rem; color: #809bb9;"></i>
+        </div>
+        <div class="photo-caption">official photo</div>
+      </div>
+
+      <!-- right details -->
+      <div class="details-section">
+        <div class="detail-row">
+          <div class="detail-label">Name</div>
+          <div class="detail-value"><strong>ABDIMAJID MOHAMED ABDI KHEIR</strong></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Registration No.</div>
+          <div class="detail-value">S110/P2977/24</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Course</div>
+          <div class="detail-value">BACHELOR OF SCIENCE(INFORMATION SCIENCE)</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">School</div>
+          <div class="detail-value">SCHOOL OF PURE AND APPLIED SCIENCES</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Semester</div>
+          <div class="detail-value">SEM1 2026</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Stage</div>
+          <div class="detail-value">Y3S1</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Serial No.</div>
+          <div class="detail-value" style="font-weight: 700; letter-spacing: 0.3px;">78499623</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Issued</div>
+          <div class="detail-value">03 Dec 2026, 10:12</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- units section -->
+    <div class="units-section">
+      <div class="units-title">
+        <i class="fas fa-book-open"></i> Units on this card (7):
+      </div>
+      <div class="unit-badge-container">
+        <span class="unit-badge">INS 312</span>
+        <span class="unit-badge">INS 315</span>
+        <span class="unit-badge">INS 316</span>
+        <span class="unit-badge">INS 317</span>
+        <span class="unit-badge">INS 311</span>
+        <span class="unit-badge">INS 313</span>
+        <span class="unit-badge">INS 314</span>
+      </div>
+    </div>
+
+    <!-- clearance message -->
+    <div class="clearance-note">
+      <i class="fas fa-check-double"></i>
+      <span>This card was issued with a fully cleared fee balance and matches an official record in the Garissa University Student Portal.</span>
+    </div>
+
+    <!-- footer: serial + subtle timestamp (like in the reference) -->
+    <div class="issued-footer">
       <div>
-        <h1 class="text-sm font-bold tracking-wide text-emerald-950">GARISSA UNIVERSITY</h1>
-        <p class="text-xs text-slate-500">Exam Card Verification
-
-</p>
+        <i class="fas fa-hashtag"></i> Serial: <span class="serial-highlight">78499623</span>
       </div>
-    </header>
-
-    <section class="relative overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
-      <div class="card-content">
-        <div class="bg-green-800 px-6 py-4 text-center text-white">
-          <div class="mb-1 text-3xl leading-none">✓</div>
-          <h1 class=" font-bold">Valid Exam Card
-</h1>
-        </div>
-
-        <div class="p-5">
-          <div class="mb-4 flex items-center gap-3">
-            <img src="https://students.gau.ac.ke/verify_exam_card.php?serial=78499623&t=59d91695661e&photo=1" class="grid h-24 w-20 shrink-0 place-items-center rounded-lg border border-gray-700 bg-slate-100 text-center text-xs text-slate-500">
-            <p class="text-xs leading-5 text-slate-500">Compare this photo with the student in front of you.
-.</p>
-          </div>
-
-          <dl id="student-details" class="divide-y divide-slate-100 text-xs"></dl>
-
-          <div class="mt-4">
-            <p class="mb-2 text-xs text-slate-500 text-[13px] font-medium">Units on this card (<span id="unit-count">0</span>):</p>
-            <div id="unit-list" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] leading-4 text-amber-900">
-          This card was issued with a fully cleared fee balance and matches an official record in the Garissa University Student Portal.
-
-          </div>
-        </div>
+      <div>
+        <i class="fas fa-clock"></i> Issued: 03 Dec 2026, 10:12
       </div>
-    </section>
-    <p class="mt-4 text-center text-[11px] text-slate-500">Garissa University Student Portal · This page is generated live from official records.</p>
-  </main>
-
-  <script>
-    // Change these sample values to customize the page.
-    const student = {
-      name: "FARHAN RASHID ABDI",
-      registrationNo: "S110/P3083/24",
-      course: "BACHELOR OF SCIENCE (INFORMATION SYSTEMS)",
-      school: "SCHOOL OF PURE AND APPLIED SCIENCES",
-      semester: "SEM1 2026",
-      stage: "Y3S1",
-      serialNo: "78499765",
-      issued: new Date().toLocaleString("en-GB", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      }),
-      units: ["INS 312", "INS 315", "INS 316", "INS 317", "INS311", "INS313", "INS314"]
-    };
-
-    const rows = [
-      ["Name", student.name],
-      ["Registration No.", student.registrationNo],
-      ["Course", student.course],
-      ["School", student.school],
-      ["Semester", student.semester],
-      ["Stage", student.stage],
-      ["Serial No.", student.serialNo],
-      ["Issued", student.issued]
-    ];
-
-    const details = document.getElementById("student-details");
-    rows.forEach(([label, value]) => {
-      const row = document.createElement("div");
-      row.className = "grid grid-cols-[108px_1fr] gap-3 py-2";
-      const term = document.createElement("dt");
-      term.className = "text-slate-500";
-      term.textContent = label;
-      const description = document.createElement("dd");
-      description.className = "break-words text-right font-medium text-slate-800";
-      description.textContent = value;
-      row.append(term, description);
-      details.appendChild(row);
-    });
-
-    document.getElementById("unit-count").textContent = student.units.length;
-    const unitList = document.getElementById("unit-list");
-    student.units.forEach(unit => {
-      const badge = document.createElement("span");
-      badge.className = "rounded-2xl border  bg-gray-50 px-1 text-[13px] font-medium text-emerald-900";
-      badge.textContent = unit;
-      unitList.appendChild(badge);
-    });
-  </script>
+      <div>
+        <i class="fas fa-shield-alt"></i> verified · GAU
+      </div>
+    </div>
+  </div>
 </body>
 </html>

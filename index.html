@@ -1,140 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Exam Card Verification</title>
-<style>
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    color: #000;
-    background: #fff;
-    margin: 0;
-    padding: 20px;
-  }
-  .container {
-    max-width: 700px;
-    margin: 0 auto;
-  }
-  h1 {
-    font-size: 22px;
-    font-weight: bold;
-    text-align: center;
-    margin: 10px 0 5px 0;
-    letter-spacing: 1px;
-  }
-  h2 {
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    margin: 0 0 15px 0;
-  }
-  .compare {
-    text-align: center;
-    font-size: 13px;
-    margin-bottom: 20px;
-    color: #333;
-  }
-  table.details {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 15px;
-  }
-  table.details td {
-    padding: 4px 6px;
-    vertical-align: top;
-    font-size: 13px;
-  }
-  table.details td.label {
-    width: 150px;
-    font-weight: bold;
-  }
-  table.details td.value {
-    font-weight: normal;
-  }
-  .units-title {
-    font-weight: bold;
-    font-size: 13px;
-    margin: 15px 0 8px 0;
-  }
-  .unit-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 20px;
-  }
-  .unit {
-    border: 1px solid #999;
-    padding: 3px 8px;
-    font-size: 12px;
-    background: #f7f7f7;
-  }
-  .note {
-    font-size: 12px;
-    color: #444;
-    border-top: 1px solid #ccc;
-    padding-top: 10px;
-    margin-top: 10px;
-    line-height: 1.5;
-  }
-  .photo-box {
-    width: 120px;
-    height: 150px;
-    border: 1px solid #999;
-    background: #eee;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #aaa;
-    font-size: 11px;
-    text-align: center;
-    float: right;
-    margin-left: 15px;
-    margin-bottom: 5px;
-  }
-  .clearfix::after {
-    content: "";
-    display: table;
-    clear: both;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Card Preview | Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 10% 10%, rgba(16,120,78,.06), transparent 30%), #f3f5f4; }
+    .card-content { position:relative; z-index:2; }
+  </style>
 </head>
-<body>
-<div class="container">
+<body class="min-h-screen px-2 py-2 sm:py-4 ">
+  <main class="mx-auto max-w-md">
+    <header class="mb-5 flex items-center justify-center gap-3">
+      <img src="https://students.gau.ac.ke/assets/img/logo.jpg" class="grid h-12 w-12 place-items-center rounded-full border-2 border-emerald-800 bg-emerald-50 text-xl font-bold text-emerald-900">
+      <div>
+        <h1 class="text-sm font-bold tracking-wide text-emerald-950">GARISSA UNIVERSITY</h1>
+        <p class="text-xs text-slate-500">Exam Card Verification
 
-  <h1>GARISSA UNIVERSITY</h1>
-  <h2>Exam Card Verification</h2>
+</p>
+      </div>
+    </header>
 
-  <p class="compare">Compare this photo with the student in front of you.</p>
+    <section class="relative overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+      <div class="card-content">
+        <div class="bg-green-800 px-6 py-4 text-center text-white">
+          <div class="mb-1 text-3xl leading-none">✓</div>
+          <h1 class=" font-bold">Valid Exam Card
+</h1>
+        </div>
 
-  <div class="clearfix">
-    <div class="photo-box">student<br>photo</div>
+        <div class="p-5">
+          <div class="mb-4 flex items-center gap-3">
+            <img src="https://students.gau.ac.ke/verify_exam_card.php?serial=78499623&t=59d91695661e&photo=1" class="grid h-24 w-20 shrink-0 place-items-center rounded-lg border border-gray-700 bg-slate-100 text-center text-xs text-slate-500">
+            <p class="text-xs leading-5 text-slate-500">Compare this photo with the student in front of you.
+.</p>
+          </div>
 
-    <table class="details">
-      <tr><td class="label">Name</td><td class="value">ABDIMAJID MOHAMED ABDI KHEIR</td></tr>
-      <tr><td class="label">Registration No.</td><td class="value">S110/P2977/24</td></tr>
-      <tr><td class="label">Course</td><td class="value">BACHELOR OF SCIENCE(INFORMATION SCIENCE)</td></tr>
-      <tr><td class="label">School</td><td class="value">SCHOOL OF PURE AND APPLIED SCIENCES</td></tr>
-      <tr><td class="label">Semester</td><td class="value">SEM1 2026</td></tr>
-      <tr><td class="label">Stage</td><td class="value">Y3S1</td></tr>
-      <tr><td class="label">Serial No.</td><td class="value">78499623</td></tr>
-      <tr><td class="label">Issued</td><td class="value">03 Dec 2026, 10:12</td></tr>
-    </table>
-  </div>
+          <dl id="student-details" class="divide-y divide-slate-100 text-xs font-medium"></dl>
 
-  <div class="units-title">Units on this card (7):</div>
-  <div class="unit-list">
-    <span class="unit">INS 312</span>
-    <span class="unit">INS 315</span>
-    <span class="unit">INS 316</span>
-    <span class="unit">INS 317</span>
-    <span class="unit">INS 311</span>
-    <span class="unit">INS 313</span>
-    <span class="unit">INS 314</span>
-  </div>
+          <div class="mt-4">
+            <p class="mb-2 text-xs text-slate-500 text-[13px] font-medium">Units on this card (<span id="unit-count">0</span>):</p>
+            <div id="unit-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
 
-  <p class="note">This card was issued with a fully cleared fee balance and matches an official record in the Garissa University Student Portal.</p>
+          <div class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] leading-4 text-amber-900">
+          This card was issued with a fully cleared fee balance and matches an official record in the Garissa University Student Portal.
 
-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="mt-4 text-center text-[11px] text-slate-500">Garissa University Student Portal · This page is generated live from official records.</p>
+  </main>
+
+  <script>
+    // Change these sample values to customize the page.
+    const student = {
+      name: "FARHAN RASHID ABDI",
+      registrationNo: "S110/P3083/24",
+      course: "BACHELOR OF SCIENCE (INFORMATION SYSTEMS)",
+      school: "SCHOOL OF PURE AND APPLIED SCIENCES",
+      semester: "SEM1 2026",
+      stage: "Y3S1",
+      serialNo: "78499765",
+      issued: new Date().toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      }),
+      units: ["INS 312", "INS 315", "INS 316", "INS 317", "INS311", "INS313", "INS314"]
+    };
+
+    const rows = [
+      ["Name", student.name],
+      ["Registration No.", student.registrationNo],
+      ["Course", student.course],
+      ["School", student.school],
+      ["Semester", student.semester],
+      ["Stage", student.stage],
+      ["Serial No.", student.serialNo],
+      ["Issued", student.issued]
+    ];
+
+    const details = document.getElementById("student-details");
+    rows.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      row.className = "grid grid-cols-[108px_1fr] gap-3 py-2";
+      const term = document.createElement("dt");
+      term.className = "text-slate-500";
+      term.textContent = label;
+      const description = document.createElement("dd");
+      description.className = "break-words text-right font-medium text-slate-800";
+      description.textContent = value;
+      row.append(term, description);
+      details.appendChild(row);
+    });
+
+    document.getElementById("unit-count").textContent = student.units.length;
+    const unitList = document.getElementById("unit-list");
+    student.units.forEach(unit => {
+      const badge = document.createElement("span");
+      badge.className = "rounded-2xl border  bg-gray-50 px-1 text-[13px] font-medium text-emerald-900";
+      badge.textContent = unit;
+      unitList.appendChild(badge);
+    });
+  </script>
 </body>
 </html>

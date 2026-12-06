@@ -1,109 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exam Card Preview Verification &middot; Garissa University</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { background: radial-gradient(circle at 10% 10%, rgba(16,120,78,.06), transparent 30%), #f3f5f4; }
-    .card-content { position:relative; z-index:2; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Card Demonstration</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen px-2 py-2 sm:py-4 ">
-  <main class="mx-auto max-w-md">
-    <header class="mb-5 flex items-center justify-center gap-3">
-      <img src="https://students.gau.ac.ke/assets/img/logo.jpg" class="grid h-12 w-12 place-items-center rounded-full border-2 border-emerald-800 bg-emerald-50 text-xl font-bold text-emerald-900">
-      <div>
-        <h1 class="text-sm font-bold tracking-wide text-emerald-950">GARISSA UNIVERSITY</h1>
-        <p class="text-xs text-slate-500">Exam Card Verification
+  <style>
+    
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 25px;
+}
 
-</p>
-      </div>
-    </header>
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #0001;
+}
 
-    <section class="relative overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
-      <div class="card-content">
-        <div class="bg-green-800 px-6 py-4 text-center text-white">
-          <div class="mb-1 text-3xl leading-none">✓</div>
-          <h1 class=" font-bold">Valid Exam Card
-</h1>
-        </div>
+h2, #qrcode {
+    text-align: center;
+}
 
-        <div class="p-5">
-          <div class="mb-4 flex items-center gap-3">
-            <img src="https://nothernken.com/wp-content/uploads/2025/12/Gemini_Generated_Image_wnvfcownvfcownvf.png" class="grid h-24 w-20 shrink-0 place-items-center rounded-lg border border-gray-700 bg-slate-100 text-center text-xs text-slate-500">
-            <p class="text-xs leading-5 text-slate-500">Compare this photo with the student in front of you.
-.</p>
-          </div>
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
 
-          <dl id="student-details" class="divide-y divide-slate-100 text-xs font-medium"></dl>
+p {
+    line-height: 1.6;
+}
 
-          <div class="mt-4">
-            <p class="mb-2 text-xs text-slate-500 text-[13px] font-medium">Units on this card (<span id="unit-count">0</span>):</p>
-            <div id="unit-list" class="flex flex-wrap gap-1.5"></div>
-          </div>
+.reference {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #555;
+}
 
-          <div class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] leading-4 text-amber-900">
-          This card was issued with a fully cleared fee balance and matches an official record in the Garissa University Student Portal.
+.notice {
+    font-size: 12px;
+    color: #777;
+}
 
-          </div>
-        </div>
-      </div>
-    </section>
-    <p class="mt-4 text-center text-[11px] text-slate-500">Garissa University Student Portal · This page is generated live from official records.</p>
-  </main>
+  </style>
+<body>
 
-  <script>
-    // Change these sample values to customize the page.
-    const student = {
-      name: "FARHAN RASHID ABDI",
-      registrationNo: "S110/P3083/24",
-      course: "BACHELOR OF SCIENCE (INFORMATION SYSTEMS)",
-      school: "SCHOOL OF PURE AND APPLIED SCIENCES",
-      semester: "SEM1 2026",
-      stage: "Y3S1",
-      serialNo: "78499765",
-      issued: new Date().toLocaleString("en-GB", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      }),
-      units: ["INS 312", "INS 315", "INS 316", "INS 317", "INS311", "INS313", "INS314"]
-    };
+    <main class="container">
+        <h2>Student Examination Card</h2>
 
-    const rows = [
-      ["Name", student.name],
-      ["Registration No.", student.registrationNo],
-      ["Course", student.course],
-      ["School", student.school],
-      ["Semester", student.semester],
-      ["Stage", student.stage],
-      ["Serial No.", student.serialNo],
-      ["Issued", student.issued]
-    ];
+        <div id="qrcode"></div>
 
-    const details = document.getElementById("student-details");
-    rows.forEach(([label, value]) => {
-      const row = document.createElement("div");
-      row.className = "grid grid-cols-[108px_1fr] gap-3 py-2";
-      const term = document.createElement("dt");
-      term.className = "text-slate-500";
-      term.textContent = label;
-      const description = document.createElement("dd");
-      description.className = "break-words text-right font-medium text-slate-800";
-      description.textContent = value;
-      row.append(term, description);
-      details.appendChild(row);
-    });
+        <h3>Student Information</h3>
 
-    document.getElementById("unit-count").textContent = student.units.length;
-    const unitList = document.getElementById("unit-list");
-    student.units.forEach(unit => {
-      const badge = document.createElement("span");
-      badge.className = "rounded-2xl border  bg-gray-50 px-1 text-[13px] font-medium text-emerald-900";
-      badge.textContent = unit;
-      unitList.appendChild(badge);
-    });
-  </script>
+        <p><strong>Name:</strong> FARHAN RASHID ABDI</p>
+        <p><strong>Registration:</strong> S110/P3083/24</p>
+        <p><strong>Course:</strong> BACHELOR OF SCIENCE (INFORMATION SYSTEMS)</p>
+        <p><strong>School:</strong> SCHOOL OF PURE AND APPLIED SCIENCES</p>
+        <p><strong>Semester:</strong> SEM1 2026</p>
+        <p><strong>Stage:</strong> Y3S1</p>
+        <p><strong>Serial:</strong> 78499765</p>
+        <p><strong>Issued:</strong> 03 Dec 2026</p>
+
+        <hr>
+
+        <h4>University reference URL</h4>
+        <p class="reference">
+            https://students.gau.ac.ke/verify_exam_card.php?serial=78499765&t=59d91695661e
+        </p>
+
+        <p class="notice">
+            Independent demonstration. Not an official
+            Garissa University verification page.
+        </p>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        const actualUrl = window.location.origin;
+
+        new QRCode(document.getElementById("qrcode"), {
+            text: actualUrl,
+            width: 180,
+            height: 180,
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
+
 </body>
 </html>
